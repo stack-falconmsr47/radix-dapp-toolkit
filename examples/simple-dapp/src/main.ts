@@ -11,6 +11,7 @@ import {
 } from '@radixdlt/radix-dapp-toolkit'
 
 const dAppDefinitionAddress = import.meta.env.VITE_DAPP_DEFINITION_ADDRESS
+const widgetUrl = import.meta.env.VITE_WIDGET_DAPP_URL
 const networkId = RadixNetwork.Stokenet
 const storageModule = LocalStorageModule(
   `rdt:${dAppDefinitionAddress}:${networkId}`,
@@ -26,6 +27,8 @@ content.innerHTML = `
   <button id="reset">Reset</button>
 
   <div class="mt-25"><button id="one-time-request">Send one time request</button></div>
+
+  <iframe src="${widgetUrl}" width="1000px" height="500px"></iframe>
 
   <pre id="sessions"></pre>
   <pre id="requests"></pre>
@@ -50,7 +53,7 @@ logger.attachTransport((logObj) => {
   const { _meta, ...rest } = logObj
 
   const logEntry = `[${_meta.name}]
-${JSON.stringify(rest, null, 2)}  
+${JSON.stringify(rest, null, 2)}
 
 ${logs.innerHTML}`
 
